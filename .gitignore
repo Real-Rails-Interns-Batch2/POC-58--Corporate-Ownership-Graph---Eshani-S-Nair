@@ -1,0 +1,83 @@
+# ====================================================================
+# Frontend (Next.js / Node.js)
+# ====================================================================
+
+# Dependencies
+frontend/node_modules/
+frontend/.pnp
+frontend/.pnp.js
+
+# Next.js build and outputs
+frontend/.next/
+frontend/out/
+frontend/build/
+
+# Testing
+frontend/coverage/
+
+# Serverless directories
+frontend/.serverless/
+
+# Next.js telemetry cache
+frontend/.next/cache/
+
+
+# ====================================================================
+# Backend (Python / FastAPI)
+# ====================================================================
+
+# Virtual Environments
+backend/.venv/
+backend/venv/
+backend/env/
+backend/ENV/
+
+# Python bytecode / caches
+backend**/__pycache__/
+backend**/*.py[cod]
+backend**/*$py.class
+
+# Distribution / packaging
+backend/dist/
+backend/build/
+backend/*.egg-info/
+
+
+# ====================================================================
+# Environment Variables & Secrets (CRITICAL)
+# ====================================================================
+# Local environment files containing sensitive credentials
+frontend/.env.local
+frontend/.env.production.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env
+
+backend/.env
+
+# Do NOT ignore the example template files
+!frontend/.env.example
+!backend/.env.example
+
+
+# ====================================================================
+# System & IDE Files
+# ====================================================================
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows system files
+Thumbs.db
+Ehthumbs.db
+desktop.ini
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
