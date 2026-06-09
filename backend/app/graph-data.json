@@ -1,0 +1,158 @@
+{
+  "entities": [
+    {
+      "id": "entity_1",
+      "name": "Berkshire Hathaway",
+      "type": "conglomerate",
+      "jurisdiction": "US",
+      "sector": "Diversified",
+      "founded": 1956,
+      "headquarters": "Omaha, Nebraska",
+      "description": "Multi-sector holding company with diverse investments"
+    },
+    {
+      "id": "entity_2",
+      "name": "Apple Inc.",
+      "type": "technology",
+      "jurisdiction": "US",
+      "sector": "Technology",
+      "founded": 1976,
+      "headquarters": "Cupertino, California",
+      "description": "Consumer electronics and software company"
+    },
+    {
+      "id": "entity_3",
+      "name": "Alphabet Inc.",
+      "type": "technology",
+      "jurisdiction": "US",
+      "sector": "Technology",
+      "founded": 2015,
+      "headquarters": "Mountain View, California",
+      "description": "Holding company for Google and other tech ventures"
+    },
+    {
+      "id": "entity_4",
+      "name": "Nestlé SA",
+      "type": "food_beverage",
+      "jurisdiction": "CH",
+      "sector": "Consumer Goods",
+      "founded": 1866,
+      "headquarters": "Vevey, Switzerland",
+      "description": "Global food and beverage multinational"
+    },
+    {
+      "id": "entity_5",
+      "name": "Shell Global",
+      "type": "energy",
+      "jurisdiction": "NL",
+      "sector": "Energy",
+      "founded": 1907,
+      "headquarters": "The Hague, Netherlands",
+      "description": "Oil and gas energy corporation"
+    },
+    {
+      "id": "entity_6",
+      "name": "Saudi Aramco",
+      "type": "energy",
+      "jurisdiction": "SA",
+      "sector": "Energy",
+      "founded": 1933,
+      "headquarters": "Dhahran, Saudi Arabia",
+      "description": "Integrated oil and gas company"
+    },
+    {
+      "id": "entity_7",
+      "name": "LVMH Moët Hennessy",
+      "type": "luxury_goods",
+      "jurisdiction": "FR",
+      "sector": "Consumer Goods",
+      "founded": 1987,
+      "headquarters": "Paris, France",
+      "description": "Luxury goods conglomerate"
+    },
+    {
+      "id": "entity_8",
+      "name": "Tesla Inc.",
+      "type": "automotive",
+      "jurisdiction": "US",
+      "sector": "Automotive",
+      "founded": 2003,
+      "headquarters": "Austin, Texas",
+      "description": "Electric vehicle and energy company"
+    },
+    {
+      "id": "entity_9",
+      "name": "Tata Group",
+      "type": "conglomerate",
+      "jurisdiction": "IN",
+      "sector": "Diversified",
+      "founded": 1868,
+      "headquarters": "Mumbai, India",
+      "description": "Indian multinational conglomerate"
+    },
+    {
+      "id": "entity_10",
+      "name": "HSBC Holdings",
+      "type": "finance",
+      "jurisdiction": "GB",
+      "sector": "Financial Services",
+      "founded": 1865,
+      "headquarters": "London, United Kingdom",
+      "description": "Global banking and financial services"
+    }
+  ],
+  "ownership": [
+    {
+      "id": "own_1",
+      "parent_id": "entity_1",
+      "child_id": "entity_2",
+      "ownership_percent": 5.4,
+      "type": "equity_stake",
+      "acquired": 2016
+    },
+    {
+      "id": "own_2",
+      "parent_id": "entity_1",
+      "child_id": "entity_10",
+      "ownership_percent": 8.3,
+      "type": "equity_stake",
+      "acquired": 1987
+    },
+    {
+      "id": "own_3",
+      "parent_id": "entity_3",
+      "child_id": "entity_2",
+      "ownership_percent": 0.01,
+      "type": "minor_stake",
+      "acquired": 2020
+    },
+    {
+      "id": "own_4",
+      "parent_id": "entity_7",
+      "child_id": "entity_4",
+      "ownership_percent": 3.2,
+      "type": "equity_stake",
+      "acquired": 2018
+    },
+    {
+      "id": "own_5",
+      "parent_id": "entity_1",
+      "child_id": "entity_9",
+      "ownership_percent": 2.5,
+      "type": "equity_stake",
+      "acquired": 2008
+    },
+    {
+      "id": "own_6",
+      "parent_id": "entity_9",
+      "child_id": "entity_10",
+      "ownership_percent": 1.8,
+      "type": "equity_stake",
+      "acquired": 2010
+    }
+  ],
+  "insights": {
+    "whyThisMatters": "Corporate ownership networks reveal the hidden architecture of global control. Understanding who owns whom—and through which intermediaries—exposes the concentration of economic power and the interlock between supposedly independent entities.",
+    "whoControls": "A small group of institutional investors and founding families control vast networks of subsidiaries and equity stakes. These hidden ownership ties create dependencies, shared interests, and potential conflicts of interest that shape market behavior and regulatory outcomes."
+  }
+}

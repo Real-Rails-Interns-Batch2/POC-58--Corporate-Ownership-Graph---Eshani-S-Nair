@@ -3,18 +3,17 @@ import graphData from '@/public/graph-data.json';
 
 /**
  * Returns graph data.
- * Priority: live backend → static JSON file (public/graph-data.json)
+ * Priority: live backend → Next.js API route → public/graph-data.json (single source of truth)
  */
 export async function fetchGraphData(): Promise<GraphData> {
-  // 1. Try the live backend
+  // 1. Try the Next.js API route (which itself tries the live backend first)
   try {
-    const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000';
-    const response = await fetch(`${backendUrl}/graph-data`, { cache: 'no-store' });
+    const response = await fetch('/api/graph', { cache: 'no-store' });
     if (response.ok) return response.json() as Promise<GraphData>;
   } catch {
-    // backend not available — fall through to static file
+    // API route unreachable — fall through to static file
   }
 
-  // 2. Use the static JSON file (public/graph-data.json) — single source of truth
-  return graphData as GraphData;
+  // 2. Fall back to public/graph-data.json — single source of truth
+  return graphData as unknown as GraphData;
 }
