@@ -33,10 +33,28 @@ export default function Dashboard() {
       try {
         setLoading(true);
         const data = await fetchGraphData();
-        setGraphData(data);
+        // Normalise: guarantee nodes/edges/metrics are always arrays/objects
+        const safe: GraphData = {
+          ...data,
+          nodes: Array.isArray(data.nodes) ? data.nodes : [],
+          edges: Array.isArray(data.edges) ? data.edges : [],
+          metrics: data.metrics ?? {
+            total_entities: 0,
+            total_relationships: 0,
+            unique_sectors: 0,
+            unique_jurisdictions: 0,
+            average_influence_score: 0,
+          },
+          sectors: data.sectors ?? {},
+          jurisdictions: data.jurisdictions ?? {},
+          topEntities: Array.isArray(data.topEntities) ? data.topEntities : [],
+          insights: data.insights ?? { whyThisMatters: '', whoControls: '' },
+          sidebar: data.sidebar ?? { whyThisMatters: '', whoControls: '' },
+        };
+        setGraphData(safe);
         setError(null);
       } catch (err) {
-        setError('Failed to load graph data. Using mock data.');
+        setError('Failed to load graph data. Please check the backend or refresh.');
         console.error(err);
       } finally {
         setLoading(false);
@@ -48,6 +66,7 @@ export default function Dashboard() {
   // Filtered graph data — search box + sector/jurisdiction filters all applied here
   const filteredData = useMemo((): GraphData | null => {
     if (!graphData) return null;
+    if (!Array.isArray(graphData.nodes) || !Array.isArray(graphData.edges)) return graphData;
 
     const q = searchQuery.toLowerCase().trim();
 
